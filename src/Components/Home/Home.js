@@ -1,40 +1,48 @@
-import React, {useEffect} from 'react';
+import React from 'react';
 import logo from '../../Images/logo-color-01.png';
 import './style.css';
 import './style-mobile.css';
 
+function Home({name, onNameChange, handleEmpezar}) {
+    const canPlay = name.trim().length > 0;
 
+    const handleSubmit = (event) => {
+        event.preventDefault();
+        if (canPlay) handleEmpezar();
+    };
 
-function Home(props){
+    return (
+        <main className="home anim-fade-in">
+            <img className="home__logo" src={logo} alt="Oshun, doctora mágica" />
 
-    const {handleEmpezar, handleInputChange, name} = props;
+            <form className="home__form" onSubmit={handleSubmit}>
+                <label className="home__label" htmlFor="name">
+                    ¿Cómo te llamás?
+                </label>
+                <div className="home__field">
+                    <input
+                        id="name"
+                        type="text"
+                        value={name}
+                        onChange={(event) => onNameChange(event.target.value)}
+                        placeholder="Tu nombre"
+                        autoComplete="off"
+                        spellCheck="false"
+                        maxLength={24}
+                        autoFocus
+                    />
+                </div>
 
+                <button type="submit" className={`home__play ${canPlay ? 'is-visible' : ''}`} disabled={!canPlay}>
+                    Jugar
+                </button>
+            </form>
 
-    useEffect(() => {
-
-        var input = document.getElementById("name");
-
-        input?.addEventListener("keyup", function(event) {
-            if (event.keyCode === 13) {
-                event.preventDefault();
-                document.getElementById("jugar-button").click();
-            }
-            });
-
-    }, [])
-   
-
-
-    return(
-
-        <div className="home" >
-            <img src={logo} alt="logo" />
-            <label htmlFor="name">Ingresá tu nombre</label>
-            <input id="name" type="text" value={name} onChange={handleInputChange} autoComplete="off"/>
-            {name && <button id="jugar-button" onClick={handleEmpezar} >Jugar</button>}
-        </div>
-
-    )
+            <p className="home__hint">
+                <span aria-hidden="true">♪</span> Recomendado con sonido
+            </p>
+        </main>
+    );
 }
 
 export default Home;

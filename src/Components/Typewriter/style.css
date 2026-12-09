@@ -1,0 +1,47 @@
+.typewriter{
+    display:flex;
+    flex-direction:column;
+}
+
+.dialog-line{
+    margin:0 0 0.65em;
+    font-family:'BasquiatRegular', 'Montserrat', sans-serif;
+    font-size:var(--dialog-size, clamp(1.05rem, 1.55vw, 1.65rem));
+    line-height:1.4;
+    letter-spacing:0.045em;
+    color:var(--cream);
+    text-shadow:0 0 22px rgba(245, 226, 176, 0.18), 0 2px 0 rgba(0, 0, 0, 0.55);
+    text-wrap:balance;
+}
+.dialog-line:last-child{
+    margin-bottom:0;
+}
+
+.dialog-line__ghost{
+    visibility:hidden;
+}
+
+/* La diosa: rojo con un brillo que titila */
+.dialog-line--diosa{
+    color:var(--goddess);
+    animation:goddess-glow 2.6s ease-in-out infinite;
+}
+
+/* La pregunta que escribió el jugador */
+.dialog-line--echo{
+    font-family:'Montserrat', sans-serif;
+    font-style:italic;
+    font-weight:300;
+    font-size:0.95rem;
+    letter-spacing:0.02em;
+    color:rgba(245, 226, 176, 0.6);
+    text-shadow:none;
+    animation:none;
+    margin-bottom:1em;
+}
+
+@keyframes goddess-glow{
+    0%, 100%{ text-shadow:0 0 14px rgba(224, 89, 74, 0.35), 0 2px 0 rgba(0, 0, 0, 0.6); }
+    45%     { text-shadow:0 0 26px rgba(224, 89, 74, 0.7), 0 2px 0 rgba(0, 0, 0, 0.6); }
+    55%     { text-shadow:0 0 8px rgba(224, 89, 74, 0.25), 0 2px 0 rgba(0, 0, 0, 0.6); }
+}

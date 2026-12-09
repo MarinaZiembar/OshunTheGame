@@ -1,46 +1,40 @@
-import React, {useEffect} from 'react';
+import React from 'react';
 import leyenda from '../../Utils/La-Leyenda-de-Oshun.pdf';
 import ambient from '../../Audio/outside.mp3';
-import ambient2 from '../../Audio/outside.ogg';
+import {useAmbientSound} from '../../Utils/hooks';
 import './style.css';
 import './style-mobile.css';
 
+function Credits({muted, handleReiniciar}) {
+    useAmbientSound(ambient, muted);
 
-
-function Credits(){
-
-    useEffect(()=>{
-        const audioInside = document.getElementById('credits');
-        audioInside.play();
-    }, [])
-
-    return(
+    return (
         <div className="credits">
-            <main className="animate__animated animate__fadeIn">
-                <audio loop id="credits">
-                    <source src={ambient} type="audio/mpeg"/>
-                    <source src={ambient2} type="audio/ogg"/>
-                </audio>
-                <div className="main-title animate__animated animate__fadeIn animate__delay-1s">
+            <main className="anim-fade-in">
+                <div className="main-title anim-fade-in-up" style={{'--anim-delay': '0.6s', '--anim-duration': '1.2s'}}>
                     <h1>Diseño Gráfico 1</h1>
-                    <h2>Cat. Salomone</h2>
-                </div>
-                <div className="subtitle animate__animated animate__fadeIn animate__delay-1s">
-                    <p><strong>ARTE Y SONIDO: </strong>Sol Fusco</p>
-                    <br/>
-                    <p><strong>DESARROLLO: </strong>Marina Ziembar</p>
+                    <h2>Cát. Salomone</h2>
                 </div>
 
-                <div class="descargar-leyenda">
-                    <h4 className="animate__animated animate__fadeIn animate__delay-1s">Querés saber más?<br/>Descargá la leyenda de Oshun!</h4>
-                    <a href={leyenda} download>Descargar</a>
+                <div className="subtitle anim-fade-in-up" style={{'--anim-delay': '1.2s', '--anim-duration': '1.2s'}}>
+                    <p><strong>Arte y sonido</strong> Sol Fusco</p>
+                    <p><strong>Desarrollo</strong> Marina Ziembar</p>
                 </div>
 
-                <h3 className="animate__animated animate__fadeIn animate__delay-1s">TP Final - 2020</h3>
+                <div className="descargar-leyenda anim-fade-in-up" style={{'--anim-delay': '1.8s', '--anim-duration': '1.2s'}}>
+                    <h3>¿Querés saber más?<br />Descargá la leyenda de Oshun.</h3>
+                    <a href={leyenda} download="La-Leyenda-de-Oshun.pdf">Descargar</a>
+                </div>
 
+                <div className="credits-footer anim-fade-in" style={{'--anim-delay': '2.4s'}}>
+                    <p className="credits-year">TP Final · 2020</p>
+                    <button type="button" className="credits-restart" onClick={handleReiniciar}>
+                        Volver a jugar
+                    </button>
+                </div>
             </main>
         </div>
-    )
+    );
 }
 
 export default Credits;

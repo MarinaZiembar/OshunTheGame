@@ -1,25 +1,16 @@
-
-@import "../../Fonts/typography.css";
-
-@media(max-width: 414px){
-
-    .home img{
+@media(max-width: 600px){
+    .home{
+        padding-top:10px;
+    }
+    .home__logo{
         width:310px;
-        margin-top:10px;
+        min-width:0;
+        max-width:100%;
     }
-
-    .home label{
-        font-size:16px;
+    .home__form input{
+        font-size:1.4rem;
     }
-    .home input{
-        text-align:center;
-        background:rgba(0,0,0,0);
-        border:0px;
-        color:#E2E2E2;
-        border-bottom:2px solid #C2A573;
-        height:30px;
-        font-family:'Montserrat';
-        font-weight:300;
-        font-size:16px;   
+    .home__play{
+        margin-top:34px;
     }
 }

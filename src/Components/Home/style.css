@@ -1,62 +1,118 @@
-@import "../../Fonts/typography.css"; 
-
 .home{
-    background:#110A0B;
-    height:100vh;
+    position:relative;
+    min-height:100vh;
     width:100vw;
     display:flex;
     flex-direction:column;
-    justify-content:flex-start;
-    align-items: center;
+    align-items:center;
+    padding:30px 20px 80px;
+    background:radial-gradient(ellipse at 50% 30%, #23171a 0%, var(--night) 60%);
 }
 
-.home img{
-    width:25vw;
-    margin-top:30px;
+.home__logo{
+    width:min(25vw, 420px);
+    min-width:260px;
+    animation:fade-in 1.6s ease both, logo-glow 4s ease-in-out 1.6s infinite;
 }
 
-.home button{
-    text-align:center;
-    font-family:'BasquiatRegular';
-    font-weight:400;
-    font-size:24px !important;
-    margin-top:60px;
-    background:rgba(0,0,0,0);
-    color:#C2A573;
-    border:0px;
-    padding:10px 5px;
-    cursor:pointer;
-    margin-left:0px;
+.home__form{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    width:min(340px, 100%);
 }
-.home button:focus{
+
+.home__label{
+    margin-bottom:14px;
+    font-family:'Montserrat', sans-serif;
+    font-size:0.75rem;
+    font-weight:600;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--gold);
+}
+
+.home__field{
+    position:relative;
+    width:100%;
+}
+.home__field::after{
+    content:'';
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:2px;
+    background:var(--cream);
+    transform:scaleX(0);
+    transition:transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.home__field:focus-within::after{
+    transform:scaleX(1);
+}
+
+.home__form input{
+    width:100%;
+    padding:10px 0 8px;
+    border:0;
+    border-bottom:2px solid rgba(194, 165, 115, 0.55);
+    border-radius:0;
+    background:transparent;
     outline:none;
-}
-.home button:active{
-    outline:none;
-}
-
-.home label{
-    background:rgba(0,0,0,0);
-    color:#C2A573;
-    font-family:'Montserrat';
-    font-weight:500;
-    font-size:18px;
-    margin-bottom:20px;
-}
-.home input{
     text-align:center;
-    background:rgba(0,0,0,0);
-    border:0px;
-    color:#E2E2E2;
-    border-bottom:2px solid #C2A573;
-    height:30px;
-    font-family:'Montserrat';
+    font-family:'BasquiatRegular', 'Montserrat', sans-serif;
+    font-size:1.7rem;
+    letter-spacing:0.08em;
+    color:var(--cream);
+    caret-color:var(--gold);
+}
+.home__form input::placeholder{
+    font-family:'Montserrat', sans-serif;
+    font-size:1rem;
+    font-style:italic;
     font-weight:300;
-    font-size:18px;   
+    letter-spacing:0.02em;
+    color:rgba(245, 226, 176, 0.35);
 }
-.home input:focus{
-    outline:none;
+
+.home__play{
+    margin-top:44px;
+    padding:10px 34px;
+    border:1px solid rgba(194, 165, 115, 0.6);
+    background:transparent;
+    cursor:pointer;
+    font-family:'BasquiatRegular', 'Montserrat', sans-serif;
+    font-size:1.5rem;
+    letter-spacing:0.14em;
+    color:var(--gold);
+    opacity:0;
+    transform:translateY(10px);
+    pointer-events:none;
+    transition:opacity 0.5s ease, transform 0.5s ease, background 0.25s ease, color 0.25s ease;
 }
-.home input:active{
-    outline:none;
+.home__play.is-visible{
+    opacity:1;
+    transform:none;
+    pointer-events:auto;
+}
+.home__play:hover,
+.home__play:focus-visible{
+    background:var(--gold);
+    color:var(--night);
+}
+
+.home__hint{
+    position:absolute;
+    bottom:24px;
+    margin:0;
+    font-family:'Montserrat', sans-serif;
+    font-size:0.75rem;
+    font-weight:300;
+    letter-spacing:0.12em;
+    color:rgba(194, 165, 115, 0.6);
+}
+
+@keyframes logo-glow{
+    0%, 100%{ filter:drop-shadow(0 0 0 rgba(194, 165, 115, 0)); }
+    50%     { filter:drop-shadow(0 0 22px rgba(194, 165, 115, 0.35)); }
 }

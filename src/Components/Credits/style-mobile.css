@@ -1,95 +1,45 @@
-@import "../../Fonts/typography.css";
-
-@media(max-width: 414px){
-
+@media(max-width: 600px){
+    .credits,
     .credits main{
+        height:auto;
+        min-height:100vh;
+    }
+    .credits main{
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        gap:7vh;
+        padding:10vh 20px 8vh;
         background:url('../../Images/bosque-creditos-mobile-01.png') no-repeat center bottom;
+        background-size:cover;
     }
 
-    .credits main .main-title {
+    .credits .main-title,
+    .credits .subtitle,
+    .credits .descargar-leyenda,
+    .credits-footer{
         position:static;
-        padding-top:10vh;
-        display:flex;
-        width:100%;
-        height:auto;
-        justify-content:center;
-        flex-direction:column;
     }
 
-    .credits main .main-title h1,h2{
-        font-size:2em;
+    .credits .main-title h1,
+    .credits .main-title h2{
+        font-size:1.7em;
     }
-
-    .credits main .subtitle {
-        position:static;
-        padding-top:10vh;
-        display:flex;
-        width:100%;
-        height:auto;
-        justify-content:center;
-        flex-direction:column;
+    .credits .subtitle p{
+        font-size:1.1em;
     }
-    .credits main .subtitle p{
-        font-size:1.2em;
-    }
-
-    .credits main h3{
-        font-size:1.5em;
-        position:static;
-        padding-top:20vh;
-        display:flex;
-        width:100%;
-        height:auto;
-        justify-content:center;
-        flex-direction:column;
-    }
-
-    .credits main .descargar-leyenda{
-        position:static;
-        padding-top:10vh;
-        display:flex;
-        width:100%;
-        height:auto;
-        justify-content:center;
-        flex-direction:column;
-    }
-    .credits main .descargar-leyenda h4{
-        position:static;
-        display:flex;
+    .credits .descargar-leyenda h3{
         font-size:1em;
-        width:100%;
-        height:auto;
-        justify-content:center;
-        flex-direction:column;
     }
-    .credits main .descargar-leyenda a{
-        position:static;
-        display:flex;
-        font-size:1.2em;
-        width:100%;
-        height:auto;
-        justify-content:center;
-        flex-direction:column;
-    }
-
 }
 
-@media(max-height: 634px){
-
-    .credits main .main-title {
-        padding-top:8vh;
+@media(max-width: 600px) and (max-height: 640px){
+    .credits main{
+        gap:5vh;
+        padding-top:7vh;
     }
-
-    .credits main .main-title h1,h2{
-        font-size:1.8em;
+    .credits .main-title h1,
+    .credits .main-title h2{
+        font-size:1.5em;
     }
-
-    .credits main .subtitle {
-        padding-top:10vh;
-    }
-
-    .credits main h3{
-        padding-top:15vh;
-    }
-
 }

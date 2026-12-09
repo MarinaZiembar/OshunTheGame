@@ -1,5 +1,3 @@
-@import "../../Fonts/typography.css"; 
-
 .scene-1{
     width:100vw;
     height:100vh;
@@ -11,66 +9,86 @@
     background:url('../../Images/figuras-homeAsset.png') no-repeat center center;
     background-size:cover;
     display:flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    --animate-duration: 5s;
-}
-
-.scene-1-dialog{
-    font-family:'BasquiatRegular';
-    margin:0px;
-    color:#F5E2B0;
-    font-size:30px;
-}
-
-#dialog-1{
-    --animate-duration: 4s;
-}
-#dialog-2{
-    --animate-duration: 4s;
+    flex-direction:column;
+    justify-content:flex-end;
+    --anim-duration:3s;
 }
 
 .scene-1-textblock{
-    text-align: right;
-    margin-top:20px;
-    margin-bottom:50px;
-    margin-right:3%;
-}
-.scene-1-textblock button{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
     text-align:right;
-    font-family:'BasquiatRegular';
-    font-weight:400;
-    font-size:24px;
-    margin-top:20px;
-    background:rgba(0,0,0,0);
-    color:#C2A573;
-    border:0px;
-    padding:10px 5px;
+    margin:20px 3% 50px 0;
+}
+
+.scene-1-dialog{
+    margin:0 0 0.2em;
+    font-family:'BasquiatRegular', 'Montserrat', sans-serif;
+    font-size:clamp(1.3rem, 2.1vw, 2rem);
+    letter-spacing:0.05em;
+    line-height:1.35;
+    color:var(--cream);
+    text-shadow:0 0 24px rgba(245, 226, 176, 0.25), 0 2px 0 rgba(0, 0, 0, 0.6);
+    opacity:0;
+    filter:blur(6px);
+    animation:whisper-in 2.4s ease forwards;
+}
+.scene-1-dialog--first{
+    animation-delay:1.6s;
+}
+.scene-1-dialog--second{
+    animation-delay:3.8s;
+}
+
+.scene-1-enter{
+    position:relative;
+    margin-top:22px;
+    padding:8px 0;
+    border:0;
+    background:none;
     cursor:pointer;
+    font-family:'BasquiatRegular', 'Montserrat', sans-serif;
+    font-size:clamp(1.15rem, 1.6vw, 1.6rem);
+    letter-spacing:0.22em;
+    color:var(--gold);
+    opacity:0;
+    animation:fade-in 1.2s ease 5.6s forwards;
+    transition:color 0.25s ease, letter-spacing 0.35s ease;
 }
-.scene-1-textblock button:focus{
-    outline:none;
+.scene-1-enter::after{
+    content:'';
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:2px;
+    height:1px;
+    background:currentColor;
+    transform:scaleX(0);
+    transform-origin:right;
+    transition:transform 0.35s ease;
 }
-.scene-1-textblock button:active{
-    outline:none;
+.scene-1-enter:hover,
+.scene-1-enter:focus-visible{
+    color:var(--cream);
+    letter-spacing:0.3em;
+}
+.scene-1-enter:hover::after,
+.scene-1-enter:focus-visible::after{
+    transform:scaleX(1);
 }
 
+@keyframes whisper-in{
+    from{ opacity:0; filter:blur(6px); transform:translateY(6px); }
+    to  { opacity:1; filter:blur(0); transform:none; }
+}
 
-
-/*ARREGLOS PARA PANTALLAS CORTAS*/
-
+/* Pantallas bajas */
 @media(max-height: 760px){
-    .scene-1-dialog{
-        font-size:24px;
-    }
     .scene-1-textblock{
-        margin-top:20px;
         margin-bottom:25px;
     }
-    .scene-1-textblock button{
-        font-size:20px;
-        margin-top:5px;
+    .scene-1-enter{
+        margin-top:8px;
     }
 }
-
-

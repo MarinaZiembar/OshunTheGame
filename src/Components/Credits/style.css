@@ -1,7 +1,7 @@
 .credits{
     width:100vw;
     height:100vh;
-    background:#110A0B;
+    background:var(--night);
 }
 .credits main{
     position:relative;
@@ -10,64 +10,111 @@
     background:url('../../Images/bosque-creditos.png') no-repeat center center;
     background-size:cover;
 }
-.credits main .main-title {
-    text-align: center;
+
+.credits .main-title{
     position:absolute;
     top:15vh;
     left:20vw;
+    text-align:center;
 }
-.credits main .main-title h1,h2{
-    margin:0px;
+.credits .main-title h1,
+.credits .main-title h2{
+    margin:0;
+    font-family:'BasquiatRegular', 'Montserrat', sans-serif;
+    font-weight:400;
     font-size:3em;
-    color:#C2A573;
-    font-family: 'BasquiatRegular';
+    letter-spacing:0.05em;
+    color:var(--gold);
+    text-shadow:0 0 30px rgba(194, 165, 115, 0.25);
 }
-.credits main .subtitle {
+
+.credits .subtitle{
     position:absolute;
     top:45vh;
     left:23vw;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    text-align:center;
 }
-.credits main .subtitle p{
-    text-align: center;
-    margin:0px;
-    font-size:1.5em;
-    color:grey;
-    font-family: 'Montserrat';
+.credits .subtitle p{
+    margin:0;
+    font-family:'Montserrat', sans-serif;
+    font-size:1.25em;
+    font-weight:300;
+    color:rgba(245, 226, 176, 0.85);
 }
-.credits main h3{
-    text-align: center;
-    margin:0px;
-    font-size:1.5em;
-    color:#C2A573;
-    font-family: 'BasquiatRegular';
-    position:absolute;
-    bottom:10vh;
-    left:25vw;
+.credits .subtitle strong{
+    display:block;
+    margin-bottom:4px;
+    font-size:0.6em;
+    font-weight:600;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--gold);
 }
 
-.credits main .descargar-leyenda{
+.credits .descargar-leyenda{
     position:absolute;
     bottom:10vh;
     right:3vw;
-    text-align: center; 
+    text-align:center;
 }
-.credits main .descargar-leyenda h4{
-    text-align: center;
-    margin:0px;
-    font-size:1.2em;
-    color:#fff;
-    font-family:'Montserrat';
-    font-weight:300;
+.credits .descargar-leyenda h3{
+    margin:0;
     padding-bottom:15px;
+    font-family:'Montserrat', sans-serif;
+    font-size:1.05em;
+    font-weight:300;
+    line-height:1.6;
+    color:#fff;
 }
-.credits main .descargar-leyenda a{
-    text-decoration: none;
-    font-family: 'BasquiatRegular';
-    margin:0px;
-    font-size:1.5em;
-    color:#C2A573;
+.credits .descargar-leyenda a{
+    display:inline-block;
+    padding:8px 26px;
+    border:1px solid rgba(194, 165, 115, 0.6);
+    text-decoration:none;
+    font-family:'BasquiatRegular', 'Montserrat', sans-serif;
+    font-size:1.35em;
+    letter-spacing:0.12em;
+    color:var(--gold);
+    transition:background 0.25s ease, color 0.25s ease;
 }
-.credits main .descargar-leyenda a:hover{
-    color:grey;
+.credits .descargar-leyenda a:hover,
+.credits .descargar-leyenda a:focus-visible{
+    background:var(--gold);
+    color:var(--night);
 }
 
+.credits-footer{
+    position:absolute;
+    bottom:10vh;
+    left:25vw;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+}
+.credits-year{
+    margin:0;
+    font-family:'BasquiatRegular', 'Montserrat', sans-serif;
+    font-size:1.5em;
+    color:var(--gold);
+}
+.credits-restart{
+    padding:4px 0;
+    border:0;
+    background:none;
+    cursor:pointer;
+    font-family:'Montserrat', sans-serif;
+    font-size:0.75rem;
+    font-weight:600;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:rgba(245, 226, 176, 0.55);
+    transition:color 0.25s ease;
+}
+.credits-restart:hover,
+.credits-restart:focus-visible{
+    color:var(--cream);
+}

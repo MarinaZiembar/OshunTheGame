@@ -1,21 +1,23 @@
-@import "../../Fonts/typography.css"; 
-
 .scene-2{
     width:100vw;
     height:100vh;
-    background:#110A0B;
+    background:var(--night);
+    overflow:hidden;
 }
 .scene-2 main{
     width:100vw;
     height:100vh;
     background:url('../../Images/interior-desktop.png') no-repeat center center;
     background-size:cover;
-    display:flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    --animate-duration: 5s;
     position:relative;
+    transition:box-shadow 1.2s ease;
 }
+/* Viñeta rojiza mientras la diosa está presente */
+.scene-2.is-possessed main{
+    box-shadow:inset 0 0 18vw rgba(120, 22, 16, 0.45);
+}
+
+/* ---------- Personajes ---------- */
 
 .oshun-scene-2{
     position:absolute;
@@ -23,26 +25,22 @@
     right:12vw;
     z-index:20;
 }
-
 .oshun-scene-2 img{
     width:35vw;
+    display:block;
 }
 
 .diosa-scene-2{
     position:absolute;
-    top:0;
+    top:40px;
     right:12vw;
     z-index:10;
-    animation-name:floating;
-    animation-iteration-count: infinite;
-    animation-timing-function: ease-in-out;
-    animation-direction: alternate;
-    animation-duration: 2s;
-    animation-play-state: running;
+    animation:float 3.2s ease-in-out infinite alternate;
 }
-
 .diosa-scene-2 img{
     width:10vw;
+    display:block;
+    filter:drop-shadow(0 0 18px rgba(245, 226, 176, 0.35));
 }
 
 .oshunposeida-scene-2{
@@ -50,170 +48,331 @@
     bottom:10px;
     right:30px;
     z-index:10;
-    --animate-duration: 2s;
 }
-
 .oshunposeida-scene-2 img{
     width:55vw;
+    display:block;
+    filter:drop-shadow(0 0 30px rgba(224, 89, 74, 0.25));
 }
 
-
-.scene-2-textblock-user img{
+.possession-flash{
     position:absolute;
-    bottom:50px;
-    left:50px;
-    width:41vw;
-    opacity:0.8;
+    inset:0;
+    z-index:25;
+    pointer-events:none;
+    background:radial-gradient(circle at 70% 60%, rgba(224, 89, 74, 0.55), rgba(17, 10, 11, 0) 65%);
+    opacity:0;
+    animation:possession-flash 1.6s ease-out;
 }
 
-.scene-2-textblock-user .answer-user{
-    position:absolute;
-    top:65vh;
-    left:5vw;
-    text-align:left;
-    width:45vw;
-    margin:auto;
-}
-
-.diosa-dialog{
-    color:#CD4C3F !important;
-}
-
-button{
-    text-align:left;
-    font-family:'BasquiatRegular';
-    font-weight:400;
-    font-size:1.2em;
-    margin-top:20px;
-    margin-left:10px;
-    background:rgba(0,0,0,0);
-    color:#110A0B;
-    border:0px;
-    width:35vw;
-    cursor:pointer;
-}
-button:focus{
-    outline:none;
-}
-button:hover{
-    outline:none;
-    color:#7F6740;
-}
-button:active{
-    outline:none;
-}
+/* ---------- Diálogo de Oshun / la diosa ---------- */
 
 .scene-2-textblock-oshun{
     position:absolute;
-    top:13vh;
-    left:33vw;
+    top:12vh;
+    left:31vw;
+    width:29vw;
+    z-index:22;
     text-align:center;
-    width:25vw;
-    font-family:'BasquiatRegular';
-    margin:auto;
-    color:#F5E2B0;
-    font-size:1.5em;
+    cursor:default;
+}
+
+.speaker-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:0.8em;
+    margin-bottom:1.1em;
+    font-family:'Montserrat', sans-serif;
+    font-size:0.7rem;
+    font-weight:600;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--gold);
+}
+.speaker-tag::before,
+.speaker-tag::after{
+    content:'';
+    width:2.2em;
+    height:1px;
+    background:currentColor;
+    opacity:0.6;
+}
+.speaker-tag--diosa{
+    color:var(--goddess);
+}
+
+/* ---------- Tarjeta de respuestas del jugador ---------- */
+
+.scene-2-user-card{
+    position:absolute;
+    left:3.5vw;
+    bottom:5vh;
+    z-index:24;
+    width:min(40vw, 640px);
+    min-height:30vh;
+    padding:clamp(28px, 3vw, 48px) 7.5% clamp(24px, 2.4vw, 40px) 5%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    background:url('../../Images/user-globo.png') no-repeat center / 100% 100%;
+    filter:drop-shadow(0 18px 30px rgba(0, 0, 0, 0.45));
+    transition:filter 0.8s ease;
+}
+.scene-2-user-card--goddess{
+    filter:drop-shadow(0 0 28px rgba(224, 89, 74, 0.28)) drop-shadow(0 18px 30px rgba(0, 0, 0, 0.45));
+}
+
+.answer-user{
+    list-style:none;
+    margin:0;
+    padding:0;
+}
+
+.answer-option{
+    position:relative;
+    display:block;
+    width:100%;
+    margin:0;
+    padding:0.42em 0 0.42em 1.6em;
+    border:0;
+    background:none;
+    cursor:pointer;
+    text-align:left;
+    font-family:'BasquiatRegular', 'Montserrat', sans-serif;
+    font-size:clamp(1.05rem, 1.35vw, 1.4rem);
+    line-height:1.3;
+    letter-spacing:0.04em;
+    color:var(--ink);
+    transition:color 0.2s ease, padding-left 0.25s ease;
+}
+.answer-option__marker{
+    position:absolute;
+    left:0;
+    top:0.42em;
+    font-family:'Montserrat', sans-serif;
+    color:rgba(17, 10, 11, 0.35);
+    transition:color 0.2s ease, transform 0.25s ease;
+}
+.answer-option:hover,
+.answer-option:focus-visible{
+    color:var(--ink-hover);
+    padding-left:1.9em;
+}
+.answer-option:hover .answer-option__marker,
+.answer-option:focus-visible .answer-option__marker{
+    color:var(--goddess);
+    transform:translateX(4px);
+}
+
+/* Puntitos mientras el personaje habla */
+.waiting-dots{
+    display:inline-flex;
+    gap:7px;
+    padding-left:4px;
+}
+.waiting-dots span{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:rgba(17, 10, 11, 0.4);
+    animation:dot-pulse 1.2s ease-in-out infinite;
+}
+.waiting-dots span:nth-child(2){ animation-delay:0.15s; }
+.waiting-dots span:nth-child(3){ animation-delay:0.3s; }
+
+/* ---------- Pregunta al oráculo ---------- */
+
+.future-form{
+    display:flex;
+    flex-direction:column;
+    gap:0.35rem;
+}
+.future-form__label{
+    font-family:'Montserrat', sans-serif;
+    font-size:0.68rem;
+    font-weight:600;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:rgba(17, 10, 11, 0.55);
+}
+.future-form__field{
+    position:relative;
+}
+.future-form__field::after{
+    content:'';
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:2px;
+    background:var(--goddess);
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.future-form__field:focus-within::after{
+    transform:scaleX(1);
+}
+
+#futureInput{
+    width:100%;
+    padding:0.55em 0 0.5em;
+    border:0;
+    border-bottom:2px solid rgba(17, 10, 11, 0.18);
+    border-radius:0;
+    background:transparent;
+    font-family:'Montserrat', sans-serif;
+    font-size:clamp(1rem, 1.15vw, 1.15rem);
+    font-weight:500;
+    color:var(--ink);
+    caret-color:var(--goddess);
+    outline:none;
+}
+#futureInput::placeholder{
+    font-style:italic;
+    font-weight:300;
+    color:rgba(17, 10, 11, 0.45);
+}
+
+.future-form__submit{
+    align-self:flex-end;
+    margin-top:0.6rem;
+    padding:0.3em 0;
+    border:0;
+    background:none;
+    cursor:pointer;
+    font-family:'BasquiatRegular', 'Montserrat', sans-serif;
+    font-size:clamp(1.05rem, 1.25vw, 1.35rem);
+    letter-spacing:0.08em;
+    color:var(--ink);
+    transition:color 0.2s ease, opacity 0.3s ease, transform 0.25s ease;
+}
+.future-form__submit span{
+    font-family:'Montserrat', sans-serif;
+}
+.future-form__submit:hover:not(:disabled),
+.future-form__submit:focus-visible{
+    color:var(--goddess);
+    transform:translateX(4px);
+}
+.future-form__submit:disabled{
+    opacity:0.3;
+    cursor:default;
+}
+
+/* ---------- Pócima obtenida ---------- */
+
+.potion-overlay{
+    position:fixed;
+    inset:0;
+    z-index:50;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    background:rgba(10, 6, 7, 0.72);
+    backdrop-filter:blur(3px);
+    -webkit-backdrop-filter:blur(3px);
 }
 
 .popup-pocima{
-    position:fixed;
-    top:10vh;
-    left:30vw;
-    z-index:30;
-    background:#959595;
-    padding:30px;
-    height:auto;
-    width:40%;
-    text-align:center;
-    vertical-align: auto;
-    --animate-duration: 1.5s;
-    -webkit-box-shadow: 0px 10px 24px 3px rgba(0,0,0,0.75);
--moz-box-shadow: 0px 10px 24px 3px rgba(0,0,0,0.75);
-box-shadow: 0px 10px 24px 3px rgba(0,0,0,0.75);
-}
-
-.popup-pocima h5{
-    color:#fff;
-    font-size:1.5em;
-    font-family: 'BasquiatRegular';
-}
-.popup-pocima img{
     position:relative;
-    top:0px;
-    left:0px;
-    width:8vw;
-    margin:15px 0px;
-}
-.popup-pocima p{
-    color:#fff;
-    font-size:1em;
-    padding:20px 55px;
-    font-family: 'Montserrat';
-    font-weight:400;
-}
-.popup-pocima button{
+    width:min(460px, 100%);
+    padding:36px 40px 30px;
     text-align:center;
-    margin:0px;
+    background:linear-gradient(180deg, #1d1314 0%, #140c0d 100%);
+    border:1px solid rgba(194, 165, 115, 0.55);
+    box-shadow:0 0 0 6px var(--night), 0 0 0 7px rgba(194, 165, 115, 0.25), 0 30px 60px rgba(0, 0, 0, 0.6);
 }
 
-
-#futureInput{
-    width:70%;
-    height:10vh;
-    padding:15px 8px;
-    text-align:left;
-    background:rgba(0,0,0,0);
-    border:0px;
-    border-bottom:1px solid rgba(17, 10, 11, 0.2);
-    color:#110A0B;
-    margin:0px 0px 15px 20px;
-    height:30px;
-    font-family:'Montserrat';
-    font-weight:300;
-    font-size:18px;   
-}
-#futureInput:focus{
-    outline:none;
-}
-#futureInput:active{
-    outline:none;
+.popup-pocima__eyebrow{
+    margin:0;
+    font-family:'Montserrat', sans-serif;
+    font-size:0.7rem;
+    font-weight:600;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--gold);
 }
 
+.popup-pocima__image{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:150px;
+    height:150px;
+    margin:22px auto 8px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(245, 226, 176, 0.22) 0%, rgba(245, 226, 176, 0) 68%);
+}
+.popup-pocima__image img{
+    max-width:90px;
+    max-height:110px;
+    animation:float-soft 2.6s ease-in-out infinite alternate;
+}
 
+.popup-pocima__name{
+    margin:0 0 14px;
+    font-family:'BasquiatRegular', 'Montserrat', sans-serif;
+    font-weight:400;
+    font-size:1.6rem;
+    letter-spacing:0.05em;
+    color:var(--cream);
+}
 
+.popup-pocima__text{
+    margin:0 auto 22px;
+    max-width:34ch;
+    font-family:'Montserrat', sans-serif;
+    font-size:0.95rem;
+    font-weight:400;
+    line-height:1.65;
+    color:rgba(245, 226, 176, 0.78);
+}
 
-@media(max-width: 1420px){
-    .scene-2-textblock-user .answer-user{
-        top:60vh;
-    }
+.popup-pocima__button{
+    padding:0.55em 2em;
+    border:1px solid rgba(194, 165, 115, 0.6);
+    background:transparent;
+    cursor:pointer;
+    font-family:'BasquiatRegular', 'Montserrat', sans-serif;
+    font-size:1.2rem;
+    letter-spacing:0.12em;
+    color:var(--gold);
+    transition:background 0.25s ease, color 0.25s ease;
+}
+.popup-pocima__button:hover,
+.popup-pocima__button:focus-visible{
+    background:var(--gold);
+    color:var(--night);
+}
+
+/* ---------- Pantallas bajas ---------- */
+
+@media(max-height: 760px) and (min-width: 601px){
     .scene-2-textblock-oshun{
-        font-size:1em;
+        top:8vh;
     }
-    button{
-        margin-left:15px;
-        font-size:0.8em !important;
+    .scene-2-user-card{
+        bottom:3vh;
+        min-height:26vh;
     }
-    .popup-pocima img{
-        width:5vw;
-    }
-    .popup-pocima p{
-        font-size:0.8em;;
-    }
-    .popup-pocima button{
-        font-size:2em;
-    }
-    .popup-pocima h5{
-        font-size:1.2em;
-    }
-}   
+}
 
-
-
-@keyframes floating {
-    0%{
-        top:70px;
-    }
-    100%{
-        top:30px;
-    }
+@keyframes float{
+    from{ transform:translateY(30px); }
+    to  { transform:translateY(-10px); }
+}
+@keyframes float-soft{
+    from{ transform:translateY(4px); }
+    to  { transform:translateY(-4px); }
+}
+@keyframes possession-flash{
+    0%  { opacity:0; }
+    20% { opacity:1; }
+    100%{ opacity:0; }
+}
+@keyframes dot-pulse{
+    0%, 100%{ opacity:0.25; transform:translateY(0); }
+    50%     { opacity:1; transform:translateY(-3px); }
 }

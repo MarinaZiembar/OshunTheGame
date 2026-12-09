@@ -1,176 +1,107 @@
-@media(max-width: 414px){
+@media(max-width: 600px){
+    .scene-2,
     .scene-2 main{
-        position:static;
+        height:100vh;
+        height:100dvh;
+    }
+    .scene-2 main{
+        display:flex;
+        flex-direction:column;
         background:url('../../Images/interior-mobile.png') no-repeat center left;
         background-size:cover;
-        display:flex;
-        flex-direction: column;
-        justify-content: flex-start;
-        width:100vw;
-        height:100vh;
     }
-    .oshun-scene-2{
-        position:absolute;
-        bottom:0;
-        right:30px;
-        z-index:20;
+    .scene-2.is-possessed main{
+        box-shadow:inset 0 0 30vw rgba(120, 22, 16, 0.45);
     }
 
+    .oshun-scene-2{
+        right:-10px;
+    }
     .oshun-scene-2 img{
         width:230px;
-        position:absolute;
-        bottom:0;
-        right:-20px;
     }
-    
+
     .diosa-scene-2{
-        position:absolute;
-        bottom:0;
-        right:10px;
-        z-index:10;
-        animation-name:floating-mobile;
-        animation-iteration-count: infinite;
-        animation-timing-function: ease-in-out;
-        animation-direction: alternate;
-        animation-duration: 2s;
-        animation-play-state: running;
+        top:auto;
+        bottom:265px;
+        right:24px;
+        z-index:21;
     }
     .diosa-scene-2 img{
-        width:80px;
-        position:absolute;
-        bottom:60px;
-        right:5px;
-    }
-
-    .scene-2-textblock-user img{
-        display:none;
-    }
-
-    .scene-2-textblock-oshun{
-        position:static;
-        display:flex;
-        flex-direction:column;
-        justify-content: center;
-        text-align:center;
-        padding-top:3vh;
-        margin:0px;
-        width:100%;
-        color:#F5E2B0;
-    }
-
-    .scene-2-textblock-user .answer-user{
-        position:static;
-        display:flex;
-        flex-direction:column;
-        justify-content: center;
-        text-align:center;
-        margin:20px 10px 0px 10px;
-        padding:10px 15px 15px 15px;
-        width:85vw;
-        background-color:#f5e2b0;
-        font-size:1em;
-    }
-    
-    button{
-        font-size:1.2em;
-        background:rgba(0,0,0,0);
-        color:#110A0B;
-        border:0px;
-        width:100%;
-        cursor:pointer;
-        margin-top: 10px;
-        margin-left:0px;
-    }
-
-    .popup-pocima{
-        top:10vh;
-        left:10vw;
-        padding:20px 15px;
-        width:73vw;
-        height:auto;
-    }
-    .popup-pocima h5{
-        font-size:1.5em;
-    }
-    .popup-pocima img{
-        position:static;
-        display:flex;
-        justify-content: center;
-        width:30vw;
-        height:auto;
-        margin:auto;
-    }
-    .popup-pocima p{
-        color:#fff;
-        font-size:0.9em;
-        padding:20px 10px;
-    }
-    .popup-pocima button{
-        font-size:1.2em !important;
-    }
-
-    #futureInput{
-        width:72vw;
-        padding:10px 8px;
-        height:30px;
-        font-size:14px;  
-        margin-left:10px; 
+        width:54px;
     }
 
     .oshunposeida-scene-2{
-        bottom:10px;
-        right:0px;
+        bottom:0;
+        right:0;
     }
-
     .oshunposeida-scene-2 img{
         width:100vw;
     }
 
+    .scene-2-textblock-oshun{
+        position:relative;
+        top:auto;
+        left:auto;
+        width:auto;
+        padding:max(5vh, 68px) 26px 0;
+        --dialog-size:1.12rem;
+    }
+    .speaker-tag{
+        margin-bottom:0.8em;
+    }
+
+    .scene-2-user-card{
+        position:relative;
+        left:auto;
+        bottom:auto;
+        width:auto;
+        min-height:0;
+        margin:22px 14px 0;
+        padding:26px 30px 24px 22px;
+    }
+
+    .answer-option{
+        font-size:1.05rem;
+        padding-top:0.5em;
+        padding-bottom:0.5em;
+    }
+
+    #futureInput{
+        font-size:16px; /* evita el zoom automático de iOS */
+    }
+
+    .popup-pocima{
+        padding:30px 22px 24px;
+    }
+    .popup-pocima__image{
+        width:120px;
+        height:120px;
+        margin-top:16px;
+    }
 }
 
-
-@media(max-height: 634px){
-
+@media(max-width: 600px) and (max-height: 640px){
+    .scene-2-textblock-oshun{
+        padding-top:64px;
+        --dialog-size:1rem;
+    }
     .oshun-scene-2 img{
         width:160px;
-        bottom:0;
-        right:-20px;
+    }
+    .diosa-scene-2{
+        bottom:185px;
     }
     .diosa-scene-2 img{
-        width:50px;
-        bottom:40px;
-        right:5px;
+        width:40px;
     }
-    .scene-2-textblock-oshun{
-        padding-top:1vh;
-    }
-    .scene-2-textblock-user .answer-user{
-        margin:0px 10px 0px 10px;
-    }
-    .popup-pocima{
-        top:5vh;
-        left:5vw;
-        padding:15px;
-        width:80vw;
-        height:auto;
-    }
-    .popup-pocima img{
-        width:20vw;
+    .scene-2-user-card{
+        margin-top:12px;
     }
 }
 
-@media(max-height: 372px){
+@media(max-width: 600px) and (max-height: 380px){
     .oshunposeida-scene-2 img{
         display:none;
-    } 
-}
-
-
-@keyframes floating-mobile {
-    0%{
-        bottom:40px;
-    }
-    100%{
-        bottom:70px;
     }
 }
